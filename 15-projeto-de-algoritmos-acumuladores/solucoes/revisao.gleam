@@ -2,6 +2,8 @@ import gleam/int
 import gleam/string
 import sgleam/check
 
+// Exemplos de funções de listas reescritas com acumuladores (exercício 8).
+
 /// Concatena todos os elementos de *lst*.
 pub fn concatena(lst: List(String)) -> String {
   concatena_loop(lst, "")

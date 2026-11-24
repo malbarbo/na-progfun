@@ -1,7 +1,7 @@
 import sgleam/check
 
 /// Reduz os elementos de *lst* em um acumulador usando a função *f*. O
-/// acumulador começa com *init* e é atualizado chamando *f(acc, e)* para cada
+/// acumulador começa com *acc* e é atualizado chamando *f(acc, e)* para cada
 /// elemento *e* de *lst* da esquerda para a direita.
 fn reduz_acc(lst: List(a), acc: b, f: fn(b, a) -> b) -> b {
   case lst {

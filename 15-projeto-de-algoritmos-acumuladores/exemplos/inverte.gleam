@@ -20,7 +20,7 @@ pub fn inverte2(lst: List(a)) -> List(a) {
 }
 
 pub fn inverte_loop(lst: List(a), acc: List(a)) -> List(a) {
-  // acc é a lista dos elementos já analisados em ordem reversa
+  // acc é a lista dos elementos já processados, em ordem reversa
   case lst {
     [] -> acc
     [primeiro, ..resto] -> inverte_loop(resto, [primeiro, ..acc])

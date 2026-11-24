@@ -17,7 +17,7 @@ Introdução
 
 ## Falta de contexto na recursão
 
-Até agora não nos preocupamos com o contexto do uso quando criamos funções recursivas, \pause não importa se é a primeira vez que a função está sendo chamada ou se é a 100ª. \pause
+Até agora não nos preocupamos com o contexto do uso quando criamos funções recursivas: \pause não importa se é a primeira vez que a função está sendo chamada ou se é a 100ª. \pause
 
 Este princípio de independência do contexto facilita a escrita de funções recursivas, mas pode gerar problemas em algumas situações. \pause
 
@@ -26,7 +26,7 @@ Vamos ver um exemplo.
 
 ## Exemplo
 
-Dada uma lista de distâncias relativas entre pontos em uma linha, começando da origem, defina uma função que calcule a distância absoluta a partir da origem.
+Dada uma lista de distâncias relativas entre pontos em uma linha, começando da origem, defina uma função que calcule a distância absoluta de cada ponto a partir da origem.
 
 
 ## Exemplo
@@ -70,7 +70,7 @@ Começando com o modelo! \pause
 fn relativa_absoluta(
   lst: List(Int)
 ) -> List(Int) {
-  case {
+  case lst {
     [] -> todo
     [primeiro, ..resto] -> {
       todo
@@ -216,7 +216,7 @@ relativa_absoluta([50, 40, 70, 30, 30])
 </div>
 <div class="column" width="48%">
 
-É possível implementar a função para que ela funcione _exatamente_ dessa forma? \pause Não! \pause Por que não? \pause Não sabemos qual é a distância que precisa ser somada no primeiro elemento, ou seja, não temos um contexto da chamada da função. \pause
+É possível implementar a função para que ela funcione _exatamente_ dessa forma? \pause Não! \pause Por que não? \pause Não sabemos qual é a distância que precisa ser somada ao primeiro elemento, ou seja, não temos um contexto da chamada da função. \pause
 
 Como resolver esse problema, isto é, como acessar a distância absoluta anterior para calcular a distância atual? \pause Adicionando um novo parâmetro para a distância absoluta anterior, ou seja, um contexto para a chamada da função.
 </div>
@@ -355,10 +355,10 @@ Vamos separar em duas funções, uma para o usuário da função e outra com a i
 
 ```gleam
 
-fn relativa_absoluta(lst) {
-  relativa_absoluta_loop(lst, 0)
+fn relativa_absoluta(lst: List(Int)) -> List(Int) {
+  relativa_absoluta_acc(lst, 0)
 }
-fn relativa_absoluta_loop(
+fn relativa_absoluta_acc(
   lst: List(Int),
   dist: Int,
 ) -> List(Int) {
@@ -366,8 +366,8 @@ fn relativa_absoluta_loop(
     [] -> []
     [primeiro, ..resto] -> [
       primeiro + dist,
-      ..relativa_absoluta_loop(resto,
-                               primeiro + dist)
+      ..relativa_absoluta_acc(resto,
+                              primeiro + dist)
     ]
   }
 }
@@ -379,6 +379,8 @@ fn relativa_absoluta_loop(
 
 
 ## Falta de contexto na recursão
+
+O parâmetro `dist`{.gleam} de `relativa_absoluta_acc`{.gleam} é um **acumulador**: um parâmetro extra que guarda informação sobre a parte da entrada já processada pelas chamadas anteriores. \pause
 
 No exemplo `relativa_absoluta`{.gleam} vimos que a falta de contexto durante a recursão tornou a função mais complicada e mais lenta do que o necessário. \pause
 
@@ -427,7 +429,7 @@ fn soma_alt(a: Int, b: Int) -> Int {
 
 \ \
 
-Qual é o processo gerado quando cada função é avaliada com os parâmetros `4`{.gleam} e `3`{.gleam}?
+Qual é o processo gerado quando cada função é chamada com os argumentos `4`{.gleam} e `3`{.gleam}?
 
 
 ## Processos iterativos e recursivos
@@ -469,7 +471,7 @@ fn soma(a: Int, b: Int) -> Int {
 
 \ \
 
-Este é um **processo recursivo**. Ele é caracterizado por uma sequência de operações adiadas e tem um padrão de "cresce e diminui".
+Este é um **processo recursivo**. Ele é caracterizado por uma sequência de operações adiadas e tem um padrão de "cresce e diminui". O "espaço" necessário para guardar as operações adiadas cresce com o valor de `b`{.gleam}.
 
 
 ## Processos iterativos e recursivos
@@ -507,7 +509,7 @@ fn soma_alt(a: Int, b: Int) -> Int {
 
 \ \
 
-Este é um **processo iterativo**. Nele o "espaço" necessário para fazer a substituição não depende do tamanho da entrada.
+Este é um **processo iterativo**. Nele o "espaço" necessário para fazer a substituição não depende do valor de `b`{.gleam}.
 
 
 ## Processos iterativos e recursivos
@@ -526,14 +528,24 @@ Recursão em cauda
 
 Uma **chamada em cauda** é a chamada de uma função que acontece como última operação dentro de uma função. \pause
 
-Uma **função recursiva em cauda** é aquela em que todas as chamadas recursivas são em cauda.
+Uma **função recursiva em cauda** é aquela em que todas as chamadas recursivas são em cauda. \pause
+
+Em `soma_alt`{.gleam} a chamada recursiva é em cauda: o resultado dela é o resultado da função. Em `soma`{.gleam} não é, pois depois da chamada recursiva ainda é preciso somar `1`{.gleam}. \pause
+
+Usar um acumulador não torna a função recursiva em cauda: em `relativa_absoluta_acc`{.gleam} o resultado da chamada recursiva ainda é usado para construir a lista de resposta.
 
 
 ## Recursão em cauda
 
 A forma de criar processos iterativos em linguagens funcionais é utilizando recursão em cauda. \pause
 
-Os compiladores/interpretadores de linguagens funcionais otimizam as recursões em cauda de maneira que não é necessário manter a pilha das chamadas recursivas, o que torna a recursão tão eficiente quanto um laço em uma linguagem imperativa. Esta técnica é chamada de **eliminação da chamada em cauda**.
+Os compiladores/interpretadores de linguagens funcionais otimizam as recursões em cauda de maneira que não é necessário manter a pilha das chamadas recursivas, o que torna a recursão tão eficiente quanto um laço em uma linguagem imperativa. Esta técnica é chamada de **eliminação da chamada em cauda**. \pause
+
+\small
+
+No sgleam a eliminação é feita apenas quando a função chama a si mesma em cauda.
+
+Na prática, `soma(4, 1_000_000)`{.gleam} termina com um erro de estouro de pilha, e `soma_alt(4, 1_000_000)`{.gleam} devolve `1_000_004`{.gleam}.
 
 
 
@@ -544,7 +556,7 @@ Projetando funções com acumuladores
 
 Usar acumuladores é algo que fazemos **depois** que definimos a função e não antes. \pause
 
-As etapas para projetar funções com acumuladores são \pause
+As etapas para projetar funções com acumuladores são: \pause
 
 - Identificar que a função se beneficia ou precisa de um acumulador \pause
 
@@ -552,10 +564,10 @@ As etapas para projetar funções com acumuladores são \pause
     - Diminui o tempo de execução \pause
     - Diminui o consumo de memória \pause
 
-- Entender o que o acumulador significa e determinar \pause
+- Entender o que o acumulador significa, isto é, definir o **invariante** do acumulador, e a partir dele determinar \pause
 
-    - A inicialização \pause
-    - A atualização \pause
+    - A inicialização: um valor que satisfaz o invariante antes de processar qualquer elemento \pause
+    - A atualização: um valor que continua satisfazendo o invariante na chamada recursiva \pause
 
 - Determinar o resultado da função a partir do acumulador
 
@@ -593,11 +605,13 @@ fn tamanho_examples() {
 </div>
 <div class="column" width="48%">
 
+\small
+
 Existe algum benefício em utilizar acumulador? \pause
 
-Como o tamanho da resposta não depende do tamanho da entrada, esta função está usando mais memória do que é necessário, portanto ela pode beneficiar-se do uso de um acumulador. \pause
+A função gera um processo recursivo: a soma com `1`{.gleam} fica adiada, e a memória usada cresce com o tamanho da lista. Como a resposta é um único número, podemos usar um acumulador para gerar um processo iterativo. \pause
 
-Qual o significado do acumulador? \pause A quantidade de elementos já "vistos". \pause
+Qual é o significado do acumulador? \pause A quantidade de elementos já processados. \pause
 
 Qual é o valor inicial do acumulador? \pause `0`{.gleam}. \pause
 
@@ -629,6 +643,17 @@ fn tamanho_loop(lst: List(a), acc: Int) -> Int {
 ```
 
 
+## Invariante do acumulador
+
+O invariante do acumulador é uma afirmação sobre o acumulador que é verdadeira em todas as chamadas da função auxiliar. \pause
+
+Em `tamanho_loop(lst, acc)`{.gleam} o invariante é: `acc`{.gleam} é a quantidade de elementos já processados. \pause
+
+- Na primeira chamada nenhum elemento foi processado, por isso `acc`{.gleam} começa com `0`{.gleam}. \pause
+- Ao processar o primeiro de `lst`{.gleam}, a quantidade de elementos processados aumenta em 1, por isso a chamada recursiva recebe `acc + 1`{.gleam}. \pause
+- Quando `lst`{.gleam} é vazia, todos os elementos foram processados, por isso `acc`{.gleam} é a resposta.
+
+
 ## Exemplo - soma
 
 <div class="columns">
@@ -657,11 +682,13 @@ fn soma_examples() {
 </div>
 <div class="column" width="48%">
 
+\small
+
 Existe algum benefício em utilizar acumulador? \pause
 
-Como o tamanho da resposta não depende do tamanho da entrada, esta função está usando mais memória do que é necessário, portanto ela pode beneficiar-se do uso de um acumulador. \pause
+A função gera um processo recursivo: a soma com o primeiro fica adiada, e a memória usada cresce com o tamanho da lista. Como a resposta é um único número, podemos usar um acumulador para gerar um processo iterativo. \pause
 
-Qual o significado do acumulador? \pause A soma dos elementos já "vistos". \pause
+Qual é o invariante do acumulador? \pause A soma dos elementos já processados. \pause
 
 Qual é o valor inicial do acumulador? \pause `0`{.gleam}. \pause
 
@@ -724,9 +751,9 @@ fn inverte_examples() {
 
 Existe algum benefício em utilizar acumulador? \pause
 
-Neste caso a função é mais complicada do que o necessário. Isto porque o resultado da chamada recursiva é processado por outra função recursiva (`list.append`{.gleam}). \pause Além disso, o tempo de execução desta função é $\Theta(n^2)$, o que intuitivamente é muito para inverter uma lista. \pause
+Neste caso a função é mais complicada do que o necessário, porque o resultado da chamada recursiva é processado por outra função recursiva (`list.append`{.gleam}). \pause Além disso, o tempo de execução desta função é $\Theta(n^2)$, o que intuitivamente é muito para inverter uma lista. \pause
 
-Qual o significado do acumulador? \pause Os elementos que já foram visitados em ordem reversa. \pause
+Qual é o invariante do acumulador? \pause Os elementos já processados, em ordem reversa. \pause
 
 Qual é o valor inicial do acumulador? \pause `[]`{.gleam}. \pause
 
@@ -749,7 +776,7 @@ fn inverte(lst: List(a)) -> List(a) {
 }
 
 fn inverte_loop(lst: List(a), acc: List(a)) -> List(a) {
-  // acc é a lista dos elementos já analisados em ordem reversa
+  // acc é a lista dos elementos já processados, em ordem reversa
   case lst {
     [] -> acc
     [p, ..r] -> inverte_loop(r, [p, ..acc])
@@ -821,7 +848,7 @@ fn inverte_loop(lst: List(a), acc: List(a)) -> List(a) {
 
 ## Função `fold` (left)
 
-Vamos criar uma função chamada `reduz_acc`{.gleam} (pré-definida em Gleam com o nome `list.fold`{.gleam}) que abstrai este comportamento.
+Vamos criar uma função chamada `reduz_acc`{.gleam} (pré-definida em Gleam com o nome `list.fold`{.gleam}, também conhecida como *fold left*, pois combina os elementos a partir da esquerda) que abstrai este comportamento.
 
 
 ## Função `reduz_acc` / `fold`
@@ -841,7 +868,7 @@ fn reduz_acc(lst: List(a), acc: b, f: fn(b, a) -> b) -> b {
 
 ```gleam
 fn tamanho(lst: List(a)) -> Int {
-  reduz_acc(lst, 0, fn(acc, _) { acc + 1})
+  reduz_acc(lst, 0, fn(acc, _) { acc + 1 })
 }
 ```
 
@@ -865,14 +892,59 @@ fn inverte(lst: List(a)) -> List(a) {
 `fold_right` vs `fold`
 ==============
 
+## `reduz` e `reduz_acc`
+
+`reduz`{.gleam} (`list.fold_right`{.gleam}) combina os elementos depois da chamada recursiva, do último para o primeiro, em um processo recursivo:
+
+`reduz([4, 1, 2], 0, int.add)`{.gleam} calcula `{{0 + 2} + 1} + 4`{.gleam}
+
+\pause
+
+`reduz_acc`{.gleam} (`list.fold`{.gleam}) combina os elementos antes da chamada recursiva, do primeiro para o último, em um processo iterativo:
+
+`reduz_acc([4, 1, 2], 0, int.add)`{.gleam} calcula `{{0 + 4} + 1} + 2`{.gleam}
+
+
 ## `fold_right` vs `fold`
 
-`fold_right` e `fold` produzem o mesmo resultado se a função `f` for associativa. \pause
+`fold`{.gleam} combina os elementos com o acumulador do primeiro para o último e `fold_right`{.gleam} do último para o primeiro. As duas produzem o mesmo resultado quando essa ordem não altera o resultado, como na soma, no produto e no máximo. \pause
 
-Quando possível, utilize a função `fold`, pois ela pode utilizar menos memória. \pause
+```gleam-repl
+> list.fold(["a", "b", "c"], "", string.append)
+"abc"
+> list.fold_right(["a", "b", "c"], "", string.append)
+"cba"
+```
 
-Não tenha receio de utilizar a função `fold_right`, muitas funções ficam mais complicadas, ou não podem ser escritas em termos de `fold`, como por exemplo, `map` e `filter`.
+\pause
 
+Quando possível, utilize a função `fold`{.gleam}, pois ela gera um processo iterativo e utiliza menos memória. \pause
+
+Não tenha receio de utilizar a função `fold_right`{.gleam}. Muitas funções ficam mais complicadas, ou não podem ser escritas com uma única chamada a `fold`{.gleam}, como `map`{.gleam} e `filter`{.gleam}.
+
+
+## `list.scan`
+
+A função `list.scan`{.gleam} é semelhante a `list.fold`{.gleam}, mas devolve a lista com todos os valores intermediários do acumulador: `list.scan([50, 40, 70, 30, 30], 0, int.add)`{.gleam} produz `[50, 90, 160, 190, 220]`{.gleam}, o mesmo que `relativa_absoluta`{.gleam}.
+
+
+Revisão
+=======
+
+## Revisão
+
+Por que a primeira versão de `relativa_absoluta`{.gleam} é mais lenta que a segunda? \pause Porque, sem o contexto da distância absoluta do ponto anterior, cada chamada precisa percorrer com `list.map`{.gleam} toda a resposta da chamada recursiva. \pause
+
+Como reconhecer um processo recursivo no passo a passo da avaliação? \pause A expressão cresce com operações adiadas e depois diminui; no processo iterativo ela mantém o mesmo tamanho. \pause
+
+Por que a chamada recursiva em `1 + tamanho(r)`{.gleam} não é em cauda? \pause Porque, depois que `tamanho(r)`{.gleam} devolve o resultado, ainda é preciso somar `1`{.gleam}.
+
+
+## Revisão
+
+Como o invariante do acumulador ajuda a projetar a função? \pause A inicialização e a atualização são escolhidas para que o invariante continue verdadeiro, e a resposta é obtida a partir do acumulador quando a entrada acaba. \pause
+
+Quando `fold`{.gleam} e `fold_right`{.gleam} produzem resultados diferentes? \pause Quando a ordem em que os elementos são combinados com o acumulador altera o resultado, como na concatenação de strings.
 
 
 Referências

@@ -6,7 +6,6 @@ title: |
 urlcolor: Blue
 license:
 # TODO: adicionar mais exercícios
-# TODO: adicionar soluções
 ---
 
 ## Começando
@@ -22,6 +21,8 @@ license:
 @) Em que situações utilizamos a notação $\Omega$?
 
 @) Um algoritmo com complexidade de tempo $O(n)$ é melhor que um algoritmo com complexidade de tempo $O(n^2)$, verdadeiro ou falso?
+
+@) Dê um exemplo de função cujo tempo de execução depende dos valores da entrada, e não apenas do tamanho. Para essa função, descreva uma entrada de melhor caso e uma de pior caso.
 
 @) O que é uma equação de recorrência?
 
@@ -42,6 +43,26 @@ license:
     a) `adiciona_fim`
     a) `contem`
     a) Uma função que verifica se uma lista não tem elementos repetidos, chamando `contem` para o resto em cada passo
+
+@) Considere a função a seguir, que devolve o maior elemento de uma lista, ou `Error(Nil)`{.gleam} se a lista é vazia:
+
+    ```gleam
+    fn maximo(lst: List(Int)) -> Result(Int, Nil) {
+      case lst {
+        [] -> Error(Nil)
+        [primeiro, ..resto] ->
+          case maximo(resto) {
+            Error(Nil) -> Ok(primeiro)
+            Ok(m) if primeiro > m -> Ok(primeiro)
+            Ok(_) -> maximo(resto)
+          }
+      }
+    }
+    ```
+
+    a) Qual é o pior caso para essa função?
+    a) Escreva e resolva a equação de recorrência para o pior caso.
+    a) Reescreva a função para que o tempo de execução seja $O(n)$.
 
 @) Resolva as seguintes equações de recorrência (utilize as fórmulas de somatórios se necessário). Nos itens c e d, considere que $n$ é uma potência de 2 e $T(1) = 1$ (dica: $3^{\lg n} = n^{\lg 3}$).
 

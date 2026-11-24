@@ -95,7 +95,7 @@ Portanto, a complexidade de tempo de `soma` é $T(n) = 9n + 7$.
 
 Em geral, não estamos procurando uma função precisa para a complexidade de um algoritmo, mas uma que descreva de forma razoável como o consumo do recurso cresce em relação ao crescimento do tamanho da entrada, o que chamamos de **ordem de crescimento**. \pause
 
-Além disso, estamos interessados em entradas suficientemente grandes, para que o algoritmo demore algum tempo razoável para executar e não termine rapidamente. \pause
+Além disso, estamos interessados em entradas suficientemente grandes, pois para entradas pequenas qualquer algoritmo razoável termina rapidamente e as diferenças de eficiência só se tornam relevantes quando a entrada cresce. \pause
 
 Por esse motivo, em alguns casos, podemos fazer simplificações na análise, como por exemplo, levar em consideração apenas as **operações que são mais executadas**.
 
@@ -186,7 +186,16 @@ A notação $O$ descreve um **limite assintótico superior** para uma função. 
 
 Para uma função $g(n)$, denotamos por $O(g(n))$ o conjunto de funções $\{f(n)$: existem constantes positivas $c$ e $n_0$ tais que $0 \le f(n) \le c g(n)$ para todo $n \ge n_0\}$.
 
-\includegraphics[trim=37cm 3cm 37cm 0pt,clip, width=4.5cm]{imagens/Fig-3-1.pdf}
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, scale=0.85]
+  \draw (0,3.6) -- (0,0) -- (3.8,0) node[right] {$n$};
+  \draw[dashed] (1.2,0) node[below] {$n_0$} -- (1.2,1.9);
+  \draw plot[smooth] coordinates {(0,0.8) (0.6,1.3) (1.2,1.9) (2.4,2.5) (3.6,3.3)} node[right] {$c g(n)$};
+  \draw plot[smooth] coordinates {(0,1.1) (0.4,0.6) (0.9,2.2) (1.2,1.9) (1.6,1.3) (2.4,1.8) (3.6,2.3)} node[right] {$f(n)$};
+\end{tikzpicture}
+\end{center}
+```
 
 \pause
 
@@ -219,7 +228,16 @@ A notação $\Omega$ descreve um **limite assintótico inferior** para uma funç
 
 Para uma função $g(n)$, denotamos por $\Omega(g(n))$ o conjunto de funções $\{f(n)$: existem constantes positivas $c$ e $n_0$ tais que $0 \le c g(n) \le f(n)$ para todo $n \ge n_0\}$.
 
-\includegraphics[trim=79cm 3cm 0cm 0pt,clip, width=4.5cm]{imagens/Fig-3-1.pdf}
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, scale=0.85]
+  \draw (0,3.6) -- (0,0) -- (3.8,0) node[right] {$n$};
+  \draw[dashed] (1.2,0) node[below] {$n_0$} -- (1.2,1.8);
+  \draw plot[smooth] coordinates {(0,1.1) (0.7,1.4) (1.2,1.8) (2.2,1.9) (3.6,2.3)} node[right] {$c g(n)$};
+  \draw plot[smooth] coordinates {(0,0.7) (0.4,1.5) (0.8,0.8) (1.2,1.8) (1.8,2.8) (3.6,3.3)} node[right] {$f(n)$};
+\end{tikzpicture}
+\end{center}
+```
 
 \pause
 
@@ -230,7 +248,7 @@ Para uma função $g(n)$, denotamos por $\Omega(g(n))$ o conjunto de funções $
 
 Informalmente, dizemos que $f(n)$ cresce no mínimo tão rapidamente quanto $g(n)$. \pause
 
-A notação $\Omega$ é o oposto da notação $O$, isto é, $f(n) = O(g(n)) \iff g(n) = \Omega(f(n))$.
+Trocando os papéis de $f$ e $g$, a notação $\Omega$ corresponde à notação $O$, isto é, $f(n) = O(g(n)) \iff g(n) = \Omega(f(n))$.
 
 
 ## Exemplos
@@ -245,6 +263,8 @@ $n = \Omega(n^2)$? \pause Não. \pause
 
 $n^2 = \Omega(n)$? \pause Sim.
 
+\small $\lg n$ denota o logaritmo de $n$ na base 2.
+
 
 ## Notação $\Theta$
 
@@ -252,7 +272,17 @@ A notação $\Theta$ descreve um **limite assintótico restrito** (justo) para u
 
 Para uma função $g(n)$, denotamos por $\Theta(g(n))$ o conjunto de funções $\{f(n)$: existem constantes positivas $c_1$, $c_2$ e $n_0$ tais que $0 \le c_1 g(n) \le f(n) \le c_2 g(n)$ para todo $n \ge n_0\}$.
 
-\includegraphics[trim=0cm 3cm 79cm 0pt,clip, width=4.5cm]{imagens/Fig-3-1.pdf}
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, scale=0.85]
+  \draw (0,3.6) -- (0,0) -- (3.8,0) node[right] {$n$};
+  \draw[dashed] (1.2,0) node[below] {$n_0$} -- (1.2,1.0);
+  \draw plot[smooth] coordinates {(0,0) (0.6,1.6) (1.2,1.9) (1.8,2.4) (2.5,3.0) (3.6,3.4)} node[right] {$c_2 g(n)$};
+  \draw plot[smooth] coordinates {(0,0.7) (0.5,0.65) (0.8,0.5) (1.2,1.0) (2.0,1.8) (3.6,2.6)} node[right] {$f(n)$};
+  \draw plot[smooth] coordinates {(0,0) (0.7,0.8) (1.2,1.0) (2.0,1.3) (3.6,1.9)} node[right] {$c_1 g(n)$};
+\end{tikzpicture}
+\end{center}
+```
 
 \pause
 
@@ -275,6 +305,10 @@ $3n^2 + 20 = \Theta(n)$? \pause Não. \pause
 $6n = \Theta(n^2)$? \pause Não. \pause
 
 $720 = \Theta(1)$? \pause Sim.
+
+\pause
+
+As duas análises de `soma`, $9n + 7$ e $n + 1$, são $\Theta(n)$. Por isso, contar apenas a operação mais executada não altera a ordem de crescimento.
 
 
 ## Resumo
@@ -318,16 +352,49 @@ $f(n) = \Theta(g(n))$ semelhante a $a = b$
 
 ## Tempos de execução comuns
 
-![Fonte: <https://www.geeksforgeeks.org/what-is-logarithmic-time-complexity/>](imagens/time-complexity.jpg){width=10cm}
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, x=0.4cm, y=0.18cm, every node/.style={inner sep=1pt}]
+  \draw[->] (0,0) -- (17,0);
+  \draw[->] (0,0) -- (0,34);
+  \node[below=2pt] at (8,0) {tamanho da entrada ($n$)};
+  \node[rotate=90, above=2pt] at (0,16) {número de operações};
+  \begin{scope}
+    \clip (0,0) rectangle (16,32);
+    \draw[thick, cyan!70!black] plot[domain=1:16] (\x, 1);
+    \draw[thick, red] plot[domain=1:16, samples=60, smooth] (\x, {ln(\x)/ln(2)});
+    \draw[thick, orange] plot[domain=1:16] (\x, \x);
+    \draw[thick, violet] plot[domain=1:16, samples=60, smooth] (\x, {\x*ln(\x)/ln(2)});
+    \draw[thick, green!60!black] plot[domain=1:6, samples=60, smooth] (\x, {\x*\x});
+    \draw[thick, blue!70!black] plot[domain=1:5.2, samples=60, smooth] (\x, {pow(2,\x)});
+    \draw[thick, black] plot[smooth] coordinates {(1,1) (2,2) (3,6) (4,24) (4.3,38)};
+  \end{scope}
+  \node[right, cyan!70!black] at (16,1) {$1$};
+  \node[right, red] at (16,4) {$\lg n$};
+  \node[right, orange] at (16,16) {$n$};
+  \node[above, violet] at (10.1,32) {$n \lg n$};
+  \node[above right, green!60!black] at (5.5,32) {$n^2$};
+  \node[above, blue!70!black] at (4.9,32) {$2^n$};
+  \node[above left, black] at (4.3,32) {$n!$};
+\end{tikzpicture}
+\end{center}
+```
+
+
+## Tempos de execução comuns
+
+Tempo de execução aproximado, supondo $10^9$ operações por segundo:
+
+| $n$    | $\lg n$ | $n$   | $n \lg n$ | $n^2$   | $2^n$          |
+|--------|---------|-------|-----------|---------|----------------|
+| $10$   | 3 ns    | 10 ns | 33 ns     | 100 ns  | 1 µs           |
+| $10^3$ | 10 ns   | 1 µs  | 10 µs     | 1 ms    | $10^{284}$ anos |
+| $10^6$ | 20 ns   | 1 ms  | 20 ms     | 17 min  | ---            |
+| $10^9$ | 30 ns   | 1 s   | 30 s      | 32 anos | ---            |
 
 
 Exemplos de análise
 ===================
-
-## Exemplos de análise
-
-Vamos fazer algumas análises e expressar a complexidade usando a notação assintótica.
-
 
 ## Exemplo - contem
 
@@ -422,7 +489,7 @@ Usamos $O$ para dar um limite superior para o tempo de execução: o tempo de ex
 
 Usamos $\Omega$ para dar um limite inferior: o tempo de execução de `soma` é $\Omega(n)$, pois todos os elementos precisam ser visitados. \pause
 
-Usamos $\Theta$ quando os dois limites coincidem: o tempo de execução de `soma` é $\Theta(n)$. \pause
+Usamos $\Theta$ quando os dois limites coincidem: o tempo de execução de `soma` é $\Theta(n)$. Na prática, é comum usar $O$ mesmo quando o limite é justo, como faremos nos exemplos a seguir. \pause
 
 A notação assintótica descreve o crescimento para entradas grandes e ignora as constantes. Para comparar algoritmos com entradas de tamanhos e valores específicos, fazemos a análise experimental, medindo o tempo de muitas execuções e entradas.
 
@@ -465,7 +532,7 @@ A função `inverte` é chamada $n + 1$ vezes. Na primeira vez, `lst` tem $n$ el
 
 Quantas vezes a função `adiciona_fim` é chamada a partir de `inverte`? \pause $n$ vezes, uma para cada chamada de `inverte` com lista não vazia. \pause
 
-Na primeira chamada feita a partir de `inverte`, a lista `inverte(resto)` tem $n - 1$ elementos. Quantas vezes `adiciona_fim` é executada? \pause $n$ vezes (uma para cada elemento e uma para a lista vazia). \pause E na segunda? \pause $n - 1$ vezes. \pause E na última vez? \pause 1 vez.
+Quando `lst` tem $n$ elementos, `inverte(resto)` tem $n - 1$. Quantas vezes `adiciona_fim` é executada? \pause $n$ vezes (uma para cada elemento e uma para a lista vazia). \pause E quando `lst` tem $n - 1$ elementos? \pause $n - 1$ vezes. \pause E quando `lst` tem 1 elemento? \pause 1 vez.
 </div>
 </div>
 
@@ -717,6 +784,8 @@ $\displaystyle T(n) = T(0) + \sum_{i = 1}^{n} i \pause = O(n^2)$
 
 ## Expansão - divisão da entrada
 
+Funções que dividem a entrada em duas metades e combinam as soluções em tempo linear (que veremos na recursão generativa) têm a recorrência $T(n) = 2T(n/2) + n$. \pause
+
 Considerando que $n$ é uma potência de 2 e $T(1) = 1$:
 
 $T(n) = 2T(n/2) + n$ \pause
@@ -838,6 +907,9 @@ Portanto, a equação de recorrência que descreve o tempo de execução de `mai
 
 $$T(n) = T(n - 1) + n \pause = O(n^2)$$
 
+\pause
+
+\small A única diferença é que `maior_repeticao(resto)` é calculada uma única vez. Se uma chamada recursiva aparece mais de uma vez no corpo, podemos usar `let`{.gleam} para calculá-la apenas uma vez e evitar o custo exponencial.
 
 </div>
 </div>
@@ -849,6 +921,8 @@ Revisão
 ## Revisão
 
 O que é a análise de algoritmos? \pause O processo de determinar a quantidade de recursos (tempo, memória) que um algoritmo consome em função do tamanho da entrada. \pause
+
+Por que podemos ignorar constantes e termos de menor ordem na análise? \pause Porque estamos interessados na ordem de crescimento para entradas grandes, e para $n$ grande o termo de maior ordem domina os demais. \pause
 
 O que as notações $O$, $\Omega$ e $\Theta$ descrevem? \pause Limites assintóticos superior, inferior e justo para uma função. \pause
 

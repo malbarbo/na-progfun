@@ -13,4 +13,5 @@ pub fn adiciona_ponto_examples() {
   check.eq(adiciona_ponto("Vou contar"), "Vou contar.")
   check.eq(adiciona_ponto("Corri"), "Corri.")
   check.eq(adiciona_ponto(""), ".")
+  check.eq(adiciona_ponto("Fim."), "Fim.")
 }

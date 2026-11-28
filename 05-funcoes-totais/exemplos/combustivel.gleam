@@ -19,6 +19,12 @@ pub fn preco(v: Float) -> Result(Preco, Nil) {
   }
 }
 
+pub fn preco_examples() {
+  check.eq(preco(4.5), Ok(Preco(4.5)))
+  check.eq(preco(0.0), Error(Nil))
+  check.eq(preco(-1.0), Error(Nil))
+}
+
 /// Devolve o valor em *p*.
 pub fn valor(p: Preco) -> Float {
   p.valor

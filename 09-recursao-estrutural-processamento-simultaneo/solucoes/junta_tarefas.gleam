@@ -23,6 +23,18 @@ pub fn junta(lsta: List(Tarefa), lstb: List(Tarefa)) -> List(Tarefa) {
 }
 
 pub fn junta_examples() {
+  check.eq(junta([], []), [])
+  check.eq(junta([], [Tarefa("Ler", 1)]), [Tarefa("Ler", 1)])
+  check.eq(junta([Tarefa("Ler", 1)], []), [Tarefa("Ler", 1)])
+  check.eq(
+    junta([Tarefa("Ler", 1)], [Tarefa("Correr", 5), Tarefa("Dormir", 0)]),
+    [
+      Tarefa("Correr", 5),
+      Tarefa("Ler", 1),
+      Tarefa("Dormir", 0),
+    ],
+  )
+
   let lsta = [
     Tarefa("Comprar comida", 10),
     Tarefa("Limpar a casa", 3),

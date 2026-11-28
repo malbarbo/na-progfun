@@ -49,6 +49,13 @@ fn sem_extremos(lst: List(Int)) -> List(Int) {
   }
 }
 
+pub fn sem_extremos_examples() {
+  check.eq(sem_extremos([]), [])
+  check.eq(sem_extremos([7]), [])
+  check.eq(sem_extremos([7, 3]), [])
+  check.eq(sem_extremos([3, 7, 3]), [7])
+}
+
 /// Remove o último elemento de *lst*. Se *lst* é vazia, devolve vazia.
 fn sem_ultimo(lst: List(Int)) -> List(Int) {
   case lst {

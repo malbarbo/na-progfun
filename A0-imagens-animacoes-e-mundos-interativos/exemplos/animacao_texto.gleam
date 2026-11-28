@@ -1,4 +1,5 @@
 import gleam/string
+import sgleam/check
 import sgleam/fill
 import sgleam/image
 import sgleam/world
@@ -19,4 +20,17 @@ fn cena_texto(tick: Int) -> image.Image {
     |> image.beside(image.text(letra, 30, fill.red))
     |> image.beside(image.text(fim, 30, fill.black))
   image.empty_scene(230, 50) |> image.overlay(texto)
+}
+
+pub fn cena_texto_examples() {
+  // o tique 25 destaca a letra de índice 2
+  check.same(
+    cena_texto(25),
+    image.empty_scene(230, 50)
+      |> image.overlay(
+        image.text("co", 30, fill.black)
+        |> image.beside(image.text("m", 30, fill.red))
+        |> image.beside(image.text("putação", 30, fill.black)),
+      ),
+  )
 }

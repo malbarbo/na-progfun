@@ -26,4 +26,5 @@ pub fn soma_ponderada_examples() {
   check.eq(soma_ponderada([5.0, 3.0, 4.0], [1.0, 5.0, 2.0]), Ok(28.0))
   check.eq(soma_ponderada([], [1.0]), Error(Nil))
   check.eq(soma_ponderada([1.0], []), Error(Nil))
+  check.eq(soma_ponderada([1.0, 2.0], [3.0]), Error(Nil))
 }

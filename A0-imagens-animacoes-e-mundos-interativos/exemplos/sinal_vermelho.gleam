@@ -94,6 +94,12 @@ pub fn inicio(_env: Env, jogadores: List(Player)) -> Estado {
   Abertura(jogadores, None)
 }
 
+pub fn inicio_examples() {
+  let assert Ok(ana) = mworld.fake_player(1, "ana")
+  let assert Ok(bia) = mworld.fake_player(2, "bia")
+  check.eq(inicio(env.fake(), [ana, bia]), Abertura([ana, bia], None))
+}
+
 // ----------------------------------------------------------------------
 // Teclas
 // ----------------------------------------------------------------------
@@ -312,6 +318,24 @@ pub fn tela(estado: Estado, jogador: Player) -> Image {
   image.overlay(conteudo, image.rectangle(largura, altura, fill.white))
 }
 
+pub fn tela_examples() {
+  let assert Ok(ana) = mworld.fake_player(1, "ana")
+  let fundo = image.rectangle(440, 300, fill.white)
+  let corredores = [Corredor(ana, 2)]
+  check.same(
+    tela(Abertura([ana], None), ana),
+    image.overlay(tela_abertura(None, ana), fundo),
+  )
+  check.same(
+    tela(Corrida(corredores, Verde), ana),
+    image.overlay(tela_corrida(corredores, Verde, ana), fundo),
+  )
+  check.same(
+    tela(Resultado(corredores), ana),
+    image.overlay(tela_resultado(corredores, ana), fundo),
+  )
+}
+
 /// Desenha a tela de abertura para o *jogador*, com os *segundos* da
 /// contagem, se ela começou.
 pub fn tela_abertura(segundos: Option(Int), jogador: Player) -> Image {
@@ -329,6 +353,36 @@ pub fn tela_abertura(segundos: Option(Int), jogador: Player) -> Image {
     image.text("Você é " <> nome(jogador), 20, fill.with(cor(indice))),
     aviso,
   ])
+}
+
+pub fn tela_abertura_examples() {
+  let assert Ok(ana) = mworld.fake_player(1, "ana")
+  let assert Ok(bia) = mworld.fake_player(2, "bia")
+  let abertura = fn(nome, cor, aviso) {
+    empilha([
+      texto("Sinal vermelho", 32),
+      texto("Pressione espaço para avançar com o sinal verde.", 16),
+      texto("Com o sinal vermelho, você volta para o início!", 16),
+      image.text("Você é " <> nome, 20, cor),
+      aviso,
+    ])
+  }
+  check.same(
+    tela_abertura(None, ana),
+    abertura("ana", fill.blue, texto("Pressione Enter para começar", 20)),
+  )
+  check.same(
+    tela_abertura(None, bia),
+    abertura("bia", fill.orange, texto("Aguardando o jogador 1 começar", 20)),
+  )
+  check.same(
+    tela_abertura(Some(2), ana),
+    abertura("ana", fill.blue, texto("2", 40)),
+  )
+  check.same(
+    tela_abertura(Some(0), ana),
+    abertura("ana", fill.blue, texto("Já!", 40)),
+  )
 }
 
 /// Desenha a tela da corrida para o *jogador*: o *sinal* e as raias dos
@@ -352,6 +406,20 @@ pub fn tela_corrida(
   image.above(desenha_sinal(sinal), raias)
 }
 
+pub fn tela_corrida_examples() {
+  let assert Ok(ana) = mworld.fake_player(1, "ana")
+  let assert Ok(bia) = mworld.fake_player(2, "bia")
+  let raias =
+    image.above(raia(Corredor(ana, 1), True), raia(Corredor(bia, 4), False))
+  check.same(
+    tela_corrida([Corredor(ana, 1), Corredor(bia, 4)], Vermelho, ana),
+    image.above(
+      image.circle(20, fill.red),
+      image.place_image(raias, 410, 40, image.rectangle(2, 80, fill.black)),
+    ),
+  )
+}
+
 /// Desenha a tela de resultado dos *corredores* para o *jogador*.
 pub fn tela_resultado(corredores: List(Corredor), jogador: Player) -> Image {
   let mensagem = case list.find(corredores, chegou) {
@@ -364,6 +432,33 @@ pub fn tela_resultado(corredores: List(Corredor), jogador: Player) -> Image {
     _ -> "Aguardando o jogador 1 recomeçar"
   }
   empilha([texto(mensagem, 32), texto(aviso, 20)])
+}
+
+pub fn tela_resultado_examples() {
+  let assert Ok(ana) = mworld.fake_player(1, "ana")
+  let assert Ok(bia) = mworld.fake_player(2, "bia")
+  let corredores = [Corredor(ana, 20), Corredor(bia, 5)]
+  check.same(
+    tela_resultado(corredores, ana),
+    empilha([
+      texto("Você venceu!", 32),
+      texto("Pressione Enter para correr novamente", 20),
+    ]),
+  )
+  check.same(
+    tela_resultado(corredores, bia),
+    empilha([
+      texto("ana venceu!", 32),
+      texto("Aguardando o jogador 1 recomeçar", 20),
+    ]),
+  )
+  check.same(
+    tela_resultado([Corredor(ana, 3), Corredor(bia, 5)], ana),
+    empilha([
+      texto("Fim da corrida!", 32),
+      texto("Pressione Enter para correr novamente", 20),
+    ]),
+  )
 }
 
 /// Devolve o apelido do *jogador*, ou "Jogador i", em que i é o índice do
@@ -451,7 +546,18 @@ pub fn empilha(imagens: List(Image)) -> Image {
   list.fold(imagens, image.empty, image.above)
 }
 
+pub fn empilha_examples() {
+  let a = image.square(10, fill.red)
+  let b = image.circle(5, fill.blue)
+  check.same(empilha([]), image.empty)
+  check.same(empilha([a, b]), image.above(image.above(image.empty, a), b))
+}
+
 /// Produz uma imagem com o texto *s* em preto, com tamanho *tamanho_fonte*.
 pub fn texto(s: String, tamanho_fonte: Int) -> Image {
   image.text(s, tamanho_fonte, fill.black)
+}
+
+pub fn texto_examples() {
+  check.same(texto("Já!", 40), image.text("Já!", 40, fill.black))
 }

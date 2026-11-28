@@ -31,9 +31,19 @@ pub fn horas(d: Duracao) -> Int {
   d.horas
 }
 
+pub fn horas_examples() {
+  check.eq(horas(Duracao(0, 45)), 0)
+  check.eq(horas(Duracao(2, 30)), 2)
+}
+
 /// Devolve a quantidade de minutos de *d*.
 pub fn minutos(d: Duracao) -> Int {
   d.minutos
+}
+
+pub fn minutos_examples() {
+  check.eq(minutos(Duracao(2, 0)), 0)
+  check.eq(minutos(Duracao(2, 30)), 30)
 }
 
 /// Devolve Ok com a duração equivalente a *total* minutos, ou Error(Nil) se

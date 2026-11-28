@@ -48,6 +48,24 @@ pub fn desenha(q: Quadrado) -> image.Image {
   |> image.place_image(q.x, q_y, image.square(q_lado, estilo))
 }
 
+pub fn desenha_examples() {
+  check.same(
+    desenha(Quadrado(50, Verde)),
+    image.empty_scene(100, 100)
+      |> image.place_image(50, 50, image.square(20, fill.green)),
+  )
+  check.same(
+    desenha(Quadrado(30, Amarelo)),
+    image.empty_scene(100, 100)
+      |> image.place_image(30, 50, image.square(20, fill.yellow)),
+  )
+  check.same(
+    desenha(Quadrado(70, Vermelho)),
+    image.empty_scene(100, 100)
+      |> image.place_image(70, 50, image.square(20, fill.red)),
+  )
+}
+
 /// Desloca *q* *deslocamento* unidades para a esquerda se *tecla* for ArrowLeft
 /// e para a direita se *tecla* for ArrowRight. Devolve *q* para outras teclas.
 pub fn move(q: Quadrado, tecla: key.Event) -> Quadrado {

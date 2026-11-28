@@ -32,6 +32,20 @@
 
     - encadeamento de continuação (and_then)
 
+- Ler/buscar inspiração para enfatizar o projeto pela saída (um caso por forma de resposta, com a sua condição, possivelmente composta), em vez da árvore de decisões aninhadas (ver TODO no capítulo 04). O HtDP não explora isso (o `cond` segue os dados de entrada, §4.6). Referências (citadas de memória, conferir):
+
+    - Gries, *The Science of Programming* (1981): desenvolvimento de comandos alternativos a partir da pós-condição; escolhe uma resposta e deriva a guarda em que ela é correta (exemplo do `max`)
+
+    - Dijkstra, *A Discipline of Programming* (1976): comandos com guardas
+
+    - Jackson, *Principles of Program Design* (1975), Jackson Structured Programming: estrutura do programa a partir das estruturas da entrada e da saída (*structure clash*)
+
+    - Warnier, *Logical Construction of Programs*, e Orr (método Warnier-Orr): projeto orientado pela saída
+
+    - Tabelas de decisão: cada resultado associado à combinação de condições que o produz
+
+    - Fowler, *Refactoring*: *Consolidate Conditional Expression* e *Replace Nested Conditional with Guard Clauses*
+
 Adicionar material sobre lambda calculo https://www.ics.uci.edu/~lopes/teaching/inf212W12/readings/lambda-calculus-handout.pdf
 
 

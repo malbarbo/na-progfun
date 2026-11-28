@@ -6,6 +6,7 @@
 # TODO: adicionar mais referências sobre projeto de tipos de dados
 # TODO: usar o termo registro em vez de estrutura?
 # TODO: falar de tuplas
+# TODO: depois do tíquete do RU, exemplo que produz uma enumeração (ex.: situação do aluno: Aprovado, Exame, Reprovado), com um caso por forma de resposta e condições compostas, contrastando com o aninhamento por decisões
 title: Tipos de dados
 ---
 

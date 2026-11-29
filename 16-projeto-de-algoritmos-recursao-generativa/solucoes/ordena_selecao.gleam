@@ -4,6 +4,10 @@ import sgleam/check
 
 /// Ordena *lst* em ordem monotonicamente crescente usando o algoritmo de
 /// ordenação por seleção.
+///
+/// Encontrar o mínimo e separar os mínimos tem tempo proporcional a n. No pior
+/// caso, quando os elementos são distintos, a chamada recursiva é feita com
+/// n - 1 elementos, por isso T(n) = T(n - 1) + n = O(n²).
 pub fn ordena_selecao(lst: List(Int)) -> List(Int) {
   case lst {
     [] -> []

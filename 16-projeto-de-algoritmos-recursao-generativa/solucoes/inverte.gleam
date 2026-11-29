@@ -2,6 +2,10 @@ import gleam/string
 import sgleam/check
 
 /// Inverte os caracteres de *s*.
+///
+/// Obter o tamanho, extrair as substrings e juntar as strings tem tempo
+/// proporcional a n, e a chamada recursiva é feita com n - 2 caracteres, por
+/// isso T(n) = T(n - 2) + n = O(n²).
 pub fn inverte(s: String) -> String {
   let len = string.length(s)
   case len {
